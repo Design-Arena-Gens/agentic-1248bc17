@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End-to-End Generative AI Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .module-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .module {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .module.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .module h2 {
+            color: #4a5568;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h3 {
+            color: #2d3748;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .section h4 {
+            color: #4a5568;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .diagram {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .diagram-title {
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .flow-chart {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .flow-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            min-width: 120px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .interactive-demo {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .demo-input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 1rem;
+        }
+
+        .demo-button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .demo-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+
+        .demo-output {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-family: monospace;
+            min-height: 50px;
+        }
+
+        .architecture-diagram {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .arch-component {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .arch-component:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .arch-component h5 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 8px;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .key-points {
+            background: #e6fffa;
+            border-left: 5px solid #38b2ac;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .key-points h4 {
+            color: #2c7a7b;
+            margin-bottom: 15px;
+        }
+
+        .key-points ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .key-points li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .key-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38b2ac;
+            font-weight: bold;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #667eea;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            color: #4a5568;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            background: none;
+            border: none;
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .model-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .model-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+
+        .model-card h5 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .model-card .use-cases {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        .attention-viz {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .attention-cell {
+            aspect-ratio: 1;
+            background: #e2e8f0;
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .attention-cell.active {
+            background: #667eea;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .module-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .flow-chart {
+                flex-direction: column;
+            }
+            
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>End-to-End Generative AI Learning Platform</h1>
+            <p>Master the complete landscape of Generative AI from foundations to deployment</p>
+        </div>
+
+        <div class="module-nav">
+            <button class="nav-btn active" onclick="showModule(1)">Module 1: Foundational Architectures</button>
+            <button class="nav-btn" onclick="showModule(2)">Module 2: Model Training</button>
+            <button class="nav-btn" onclick="showModule(3)">Module 3: RAG Architecture</button>
+            <button class="nav-btn" onclick="showModule(4)">Module 4: Prompt Engineering</button>
+            <button class="nav-btn" onclick="showModule(5)">Module 5: Lifecycle & Governance</button>
+        </div>
+
+        <!-- Module 1: Foundational Architectures & Core Models -->
+        <div id="module1" class="module active">
+            <h2>Module 1: Foundational Architectures & Core Models</h2>
+            
+            <div class="section">
+                <h3>The Transformer Model</h3>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Transformer Architecture Overview</div>
+                    <div class="architecture-diagram">
+                        <div class="arch-component">
+                            <h5>Input Embeddings</h5>
+                            <p>Token representations + Positional encoding</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Multi-Head Attention</h5>
+                            <p>Self-attention mechanism with multiple heads</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Feed Forward</h5>
+                            <p>Position-wise fully connected layers</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Layer Normalization</h5>
+                            <p>Stabilizes training and improves convergence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4>Attention Mechanisms Deep Dive</h4>
+                <div class="interactive-demo">
+                    <h4>Interactive Attention Visualization</h4>
+                    <p>Click on words to see attention patterns:</p>
+                    <div class="demo-input">
+                        <span class="attention-word" onclick="showAttention(0)">The</span>
+                        <span class="attention-word" onclick="showAttention(1)">cat</span>
+                        <span class="attention-word" onclick="showAttention(2)">sat</span>
+                        <span class="attention-word" onclick="showAttention(3)">on</span>
+                        <span class="attention-word" onclick="showAttention(4)">the</span>
+                        <span class="attention-word" onclick="showAttention(5)">mat</span>
+                    </div>
+                    <div class="attention-viz" id="attentionViz">
+                        <!-- Attention matrix will be populated by JavaScript -->
+                    </div>
+                    <div class="demo-output" id="attentionOutput">
+                        Select a word to see its attention weights
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <h4>Key Concepts: Self-Attention</h4>
+                    <ul>
+                        <li><strong>Query (Q):</strong> What information is the current token looking for?</li>
+                        <li><strong>Key (K):</strong> What information does each token provide?</li>
+                        <li><strong>Value (V):</strong> The actual information content of each token</li>
+                        <li><strong>Attention Score:</strong> Computed as softmax(QK^T/√d_k)V</li>
+                        <li><strong>Multi-Head:</strong> Multiple attention mechanisms running in parallel</li>
+                    </ul>
+                </div>
+
+                <h4>Positional Encoding</h4>
+                <div class="diagram">
+                    <div class="diagram-title">Sinusoidal Positional Encoding Formula</div>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; font-family: monospace; text-align: center;">
+                        PE(pos, 2i) = sin(pos / 10000^(2i/d_model))<br>
+                        PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))
+                    </div>
+                    <p style="margin-top: 15px; text-align: center;">
+                        Where <strong>pos</strong> is position, <strong>i</strong> is dimension, and <strong>d_model</strong> is model dimension
+                    </p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Generative Model Zoo</h3>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('llm-tab')">Large Language Models</button>
+                    <button class="tab" onclick="showTab('diffusion-tab')">Diffusion Models</button>
+                    <button class="tab" onclick="showTab('gan-tab')">GANs</button>
+                    <button class="tab" onclick="showTab('moe-tab')">Mixture of Experts</button>
+                </div>
+
+                <div id="llm-tab" class="tab-content active">
+                    <div class="model-comparison">
+                        <div class="model-card">
+                            <h5>GPT Architecture</h5>
+                            <p><strong>Type:</strong> Decoder-only Transformer</p>
+                            <p><strong>Training:</strong> Autoregressive language modeling</p>
+                            <p><strong>Strengths:</strong> Text generation, few-shot learning</p>
+                            <div class="use-cases">
+                                <strong>Use Cases:</strong> Chatbots, content generation, code completion
+                            </div>
+                        </div>
+                        <div class="model-card">
+                            <h5>BERT Architecture</h5>
+                            <p><strong>Type:</strong> Encoder-only Transformer</p>
+                            <p><strong>Training:</strong> Masked language modeling</p>
+                            <p><strong>Strengths:</strong> Understanding, classification</p>
+                            <div class="use-cases">
+                                <strong>Use Cases:</strong> Sentiment analysis, Q&A, text classification
+                            </div>
+                        </div>
+                        <div class="model-card">
+                            <h5>T5 Architecture</h5>
+                            <p><strong>Type:</strong> Encoder-Decoder Transformer</p>
+                            <p><strong>Training:</strong> Text-to-text unified framework</p>
+                            <p><strong>Strengths:</strong> Versatile text transformations</p>
+                            <div class="use-cases">
+                                <strong>Use Cases:</strong> Translation, summarization, question answering
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="diffusion-tab" class="tab-content">
+                    <div class="diagram">
+                        <div class="diagram-title">Diffusion Process: Forward & Reverse</div>
+                        <div class="flow-chart">
+                            <div class="flow-box">Original Image</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Add Noise</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Noisy Image</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Denoise</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Generated Image</div>
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>Diffusion Model Types</h4>
+                        <ul>
+                            <li><strong>DDPM:</strong> Denoising Diffusion Probabilistic Models</li>
+                            <li><strong>DDIM:</strong> Denoising Diffusion Implicit Models (faster sampling)</li>
+                            <li><strong>Stable Diffusion:</strong> Latent space diffusion for efficiency</li>
+                            <li><strong>Video Diffusion:</strong> Temporal consistency for video generation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="gan-tab" class="tab-content">
+                    <div class="diagram">
+                        <div class="diagram-title">GAN Architecture: Generator vs Discriminator</div>
+                        <div class="architecture-diagram">
+                            <div class="arch-component">
+                                <h5>Generator</h5>
+                                <p>Creates fake data from random noise</p>
+                                <p><strong>Loss:</strong> Fool the discriminator</p>
+                            </div>
+                            <div class="arch-component">
+                                <h5>Discriminator</h5>
+                                <p>Distinguishes real from fake data</p>
+                                <p><strong>Loss:</strong> Correctly classify real/fake</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>GAN Variant</th>
+                                <th>Key Innovation</th>
+                                <th>Best Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>StyleGAN</td>
+                                <td>Style-based generation</td>
+                                <td>High-quality face generation</td>
+                            </tr>
+                            <tr>
+                                <td>CycleGAN</td>
+                                <td>Unpaired image translation</td>
+                                <td>Style transfer, domain adaptation</td>
+                            </tr>
+                            <tr>
+                                <td>BigGAN</td>
+                                <td>Large-scale, class-conditional</td>
+                                <td>High-resolution diverse images</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="moe-tab" class="tab-content">
+                    <div class="diagram">
+                        <div class="diagram-title">Mixture of Experts Architecture</div>
+                        <div class="architecture-diagram">
+                            <div class="arch-component">
+                                <h5>Router Network</h5>
+                                <p>Decides which experts to activate</p>
+                            </div>
+                            <div class="arch-component">
+                                <h5>Expert 1</h5>
+                                <p>Specialized neural network</p>
+                            </div>
+                            <div class="arch-component">
+                                <h5>Expert 2</h5>
+                                <p>Specialized neural network</p>
+                            </div>
+                            <div class="arch-component">
+                                <h5>Expert N</h5>
+                                <p>Specialized neural network</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>MoE Advantages</h4>
+                        <ul>
+                            <li><strong>Scalability:</strong> Add parameters without increasing compute</li>
+                            <li><strong>Specialization:</strong> Different experts for different tasks</li>
+                            <li><strong>Efficiency:</strong> Only activate relevant experts per input</li>
+                            <li><strong>Examples:</strong> Switch Transformer, GLaM, PaLM-2</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2: Model Training and Parameter Efficiency -->
+        <div id="module2" class="module">
+            <h2>Module 2: Model Training and Parameter Efficiency</h2>
+            
+            <div class="section">
+                <h3>LLM Training Phases</h3>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Complete LLM Training Pipeline</div>
+                    <div class="flow-chart">
+                        <div class="flow-box">Pre-training</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Instruction Tuning</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">RLHF</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Production Model</div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('pretraining-tab')">Pre-training</button>
+                    <button class="tab" onclick="showTab('instruction-tab')">Instruction Tuning</button>
+                    <button class="tab" onclick="showTab('rlhf-tab')">RLHF</button>
+                </div>
+
+                <div id="pretraining-tab" class="tab-content active">
+                    <h4>Pre-training: Foundation Learning</h4>
+                    <div class="key-points">
+                        <h4>Pre-training Characteristics</h4>
+                        <ul>
+                            <li><strong>Objective:</strong> Next token prediction on massive text corpora</li>
+                            <li><strong>Data Scale:</strong> Trillions of tokens from web, books, papers</li>
+                            <li><strong>Compute:</strong> Thousands of GPUs for weeks/months</li>
+                            <li><strong>Result:</strong> General language understanding and generation</li>
+                        </ul>
+                    </div>
+                    <div class="interactive-demo">
+                        <h4>Pre-training Loss Visualization</h4>
+                        <canvas id="lossChart" width="400" height="200" style="background: white; border-radius: 5px;"></canvas>
+                        <button class="demo-button" onclick="animateLoss()">Animate Training Loss</button>
+                    </div>
+                </div>
+
+                <div id="instruction-tab" class="tab-content">
+                    <h4>Instruction Tuning: Teaching Following Instructions</h4>
+                    <div class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Pre-training</th>
+                                <th>Instruction Tuning</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Data Format</td>
+                                <td>Raw text continuation</td>
+                                <td>Instruction-response pairs</td>
+                            </tr>
+                            <tr>
+                                <td>Objective</td>
+                                <td>Next token prediction</td>
+                                <td>Following human instructions</td>
+                            </tr>
+                            <tr>
+                                <td>Data Size</td>
+                                <td>Trillions of tokens</td>
+                                <td>Millions of examples</td>
+                            </tr>
+                            <tr>
+                                <td>Training Time</td>
+                                <td>Weeks to months</td>
+                                <td>Hours to days</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="rlhf-tab" class="tab-content">
+                    <h4>RLHF: Aligning with Human Preferences</h4>
+                    <div class="diagram">
+                        <div class="diagram-title">RLHF Process Flow</div>
+                        <div class="flow-chart">
+                            <div class="flow-box">Collect Human Preferences</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Train Reward Model</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">PPO Training</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Aligned Model</div>
+                        </div>
+                    </div>
+                    <div class="key-points">
+                        <h4>RLHF Components</h4>
+                        <ul>
+                            <li><strong>Reward Model:</strong> Predicts human preference scores</li>
+                            <li><strong>PPO Algorithm:</strong> Proximal Policy Optimization for stable training</li>
+                            <li><strong>KL Penalty:</strong> Prevents model from deviating too far from original</li>
+                            <li><strong>Human Feedback:</strong> Rankings of model outputs by quality</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Advanced Fine-Tuning Techniques</h3>
+                
+                <div class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Parameters Updated</th>
+                            <th>Memory Usage</th>
+                            <th>Training Speed</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Full Fine-tuning</td>
+                            <td>All parameters</td>
+                            <td>Very High</td>
+                            <td>Slow</td>
+                            <td>Best</td>
+                        </tr>
+                        <tr>
+                            <td>LoRA</td>
+                            <td>Low-rank adapters</td>
+                            <td>Low</td>
+                            <td>Fast</td>
+                            <td>Good</td>
+                        </tr>
+                        <tr>
+                            <td>QLoRA</td>
+                            <td>Quantized + LoRA</td>
+                            <td>Very Low</td>
+                            <td>Fast</td>
+                            <td>Good</td>
+                        </tr>
+                        <tr>
+                            <td>Prefix Tuning</td>
+                            <td>Prefix tokens only</td>
+                            <td>Very Low</td>
+                            <td>Very Fast</td>
+                            <td>Moderate</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('lora-tab')">LoRA</button>
+                    <button class="tab" onclick="showTab('qlora-tab')">QLoRA</button>
+                </div>
+
+                <div id="lora-tab" class="tab-content active">
+                    <h4>LoRA: Low-Rank Adaptation</h4>
+                    <div class="diagram">
+                        <div class="diagram-title">LoRA Mathematical Formulation</div>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; font-family: monospace; text-align: center;">
+                            W = W₀ + ΔW = W₀ + BA<br><br>
+                            Where:<br>
+                            W₀: Pre-trained weights (frozen)<br>
+                            B: d × r matrix<br>
+                            A: r × k matrix<br>
+                            r << min(d, k) (low rank)
+                        </div>
+                    </div>
+                    <div class="interactive-demo">
+                        <h4>LoRA Parameter Efficiency Calculator</h4>
+                        <label>Model Size (B parameters): <input type="number" id="modelSize" value="7" step="0.1"></label><br>
+                        <label>LoRA Rank (r): <input type="number" id="loraRank" value="16" min="1" max="256"></label><br>
+                        <button class="demo-button" onclick="calculateLoRA()">Calculate Efficiency</button>
+                        <div class="demo-output" id="loraOutput">
+                            Enter values to see parameter efficiency
+                        </div>
+                    </div>
+                </div>
+
+                <div id="qlora-tab" class="tab-content">
+                    <h4>QLoRA: Quantized Low-Rank Adaptation</h4>
+                    <div class="key-points">
+                        <h4>QLoRA Innovations</h4>
+                        <ul>
+                            <li><strong>4-bit Quantization:</strong> Reduces base model memory by 75%</li>
+                            <li><strong>Double Quantization:</strong> Quantizes quantization constants</li>
+                            <li><strong>Paged Optimizers:</strong> Handles memory spikes during training</li>
+                            <li><strong>16-bit LoRA:</strong> Maintains adaptation quality</li>
+                        </ul>
+                    </div>
+                    <div class="model-comparison">
+                        <div class="metric-card">
+                            <div class="metric-value">65B</div>
+                            <div class="metric-label">Parameters on 48GB GPU</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">75%</div>
+                            <div class="metric-label">Memory Reduction</div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">99%</div>
+                            <div class="metric-label">Performance Retention</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 3: RAG Architecture Deep Dive -->
+        <div id="module3" class="module">
+            <h2>Module 3: Retrieval-Augmented Generation (RAG) Architecture Deep Dive</h2>
+            
+            <div class="section">
+                <h3>Standard RAG Architecture</h3>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Complete RAG Pipeline</div>
+                    <div class="flow-chart">
+                        <div class="flow-box">Data Ingestion</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Chunking</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Embedding</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Vector Store</div>
+                    </div>
+                    <div class="flow-chart" style="margin-top: 20px;">
+                        <div class="flow-box">User Query</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Retrieval</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Re-ranking</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Generation</div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('ingestion-tab')">Data Ingestion</button>
+                    <button class="tab" onclick="showTab('retrieval-tab')">Retrieval</button>
+                    <button class="tab" onclick="showTab('generation-tab')">Generation</button>
+                </div>
+
+                <div id="ingestion-tab" class="tab-content active">
+                    <h4>Data Ingestion & Processing</h4>
+                    <div class="architecture-diagram">
+                        <div class="arch-component">
+                            <h5>Document Loading</h5>
+                            <p>PDF, Word, HTML, Markdown</p>
+                            <p>Web scraping, APIs, databases</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Text Extraction</h5>
+                            <p>OCR for images</p>
+                            <p>Table extraction</p>
+                            <p>Metadata preservation</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Chunking Strategy</h5>
+                            <p>Fixed-size chunks</p>
+                            <p>Semantic chunking</p>
+                            <p>Overlapping windows</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Embedding Generation</h5>
+                            <p>Sentence transformers</p>
+                            <p>OpenAI embeddings</p>
+                            <p>Domain-specific models</p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-demo">
+                        <h4>Chunking Strategy Simulator</h4>
+                        <textarea class="demo-input" id="textInput" placeholder="Enter text to chunk...">
+Artificial intelligence (AI) is intelligence demonstrated by machines, in contrast to the natural intelligence displayed by humans and animals. Leading AI textbooks define the field as the study of "intelligent agents": any device that perceives its environment and takes actions that maximize its chance of successfully achieving its goals. Colloquially, the term "artificial intelligence" is often used to describe machines that mimic "cognitive" functions that humans associate with the human mind, such as "learning" and "problem solving".
+                        </textarea>
+                        <label>Chunk Size: <input type="range" id="chunkSize" min="50" max="500" value="200" oninput="updateChunking()"></label>
+                        <label>Overlap: <input type="range" id="overlap" min="0" max="100" value="20" oninput="updateChunking()"></label>
+                        <div class="demo-output" id="chunkingOutput">
+                            Adjust settings to see chunking results
+                        </div>
+                    </div>
+                </div>
+
+                <div id="retrieval-tab" class="tab-content">
+                    <h4>Retrieval & Re-ranking</h4>
+                    <div class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Retrieval Method</th>
+                                <th>Mechanism</th>
+                                <th>Strengths</th>
+                                <th>Weaknesses</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Dense Retrieval</td>
+                                <td>Vector similarity (cosine, dot product)</td>
+                                <td>Semantic understanding</td>
+                                <td>Requires good embeddings</td>
+                            </tr>
+                            <tr>
+                                <td>Sparse Retrieval</td>
+                                <td>Keyword matching (BM25, TF-IDF)</td>
+                                <td>Exact term matching</td>
+                                <td>Limited semantic understanding</td>
+                            </tr>
+                            <tr>
+                                <td>Hybrid Retrieval</td>
+                                <td>Combines dense + sparse</td>
+                                <td>Best of both worlds</td>
+                                <td>More complex implementation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="key-points">
+                        <h4>Re-ranking Strategies</h4>
+                        <ul>
+                            <li><strong>Cross-encoder Models:</strong> BERT-based models for precise relevance scoring</li>
+                            <li><strong>LLM-based Re-ranking:</strong> Use LLMs to score relevance</li>
+                            <li><strong>Diversity Re-ranking:</strong> Ensure diverse perspectives in results</li>
+                            <li><strong>Temporal Re-ranking:</strong> Prioritize recent information</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="generation-tab" class="tab-content">
+                    <h4>Context-Aware Generation</h4>
+                    <div class="interactive-demo">
+                        <h4>RAG Prompt Template Builder</h4>
+                        <label>System Prompt:</label>
+                        <textarea class="demo-input" id="systemPrompt">You are a helpful AI assistant. Use the provided context to answer questions accurately.</textarea>
+                        
+                        <label>Context Template:</label>
+                        <textarea class="demo-input" id="contextTemplate">Context: {retrieved_documents}
+
+Question: {user_question}
+
+Answer based on the context above:</textarea>
+                        
+                        <button class="demo-button" onclick="generateRAGPrompt()">Generate Full Prompt</button>
+                        <div class="demo-output" id="ragPromptOutput">
+                            Configure templates to see the full prompt
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Agentic RAG Systems</h3>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Agentic RAG vs Standard RAG</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div>
+                            <h4 style="text-align: center; color: #667eea;">Standard RAG</h4>
+                            <div class="flow-chart" style="flex-direction: column;">
+                                <div class="flow-box">Query</div>
+                                <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                                <div class="flow-box">Retrieve</div>
+                                <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                                <div class="flow-box">Generate</div>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 style="text-align: center; color: #667eea;">Agentic RAG</h4>
+                            <div class="flow-chart" style="flex-direction: column;">
+                                <div class="flow-box">Query Analysis</div>
+                                <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                                <div class="flow-box">Planning Agent</div>
+                                <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                                <div class="flow-box">Multi-step Retrieval</div>
+                                <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                                <div class="flow-box">Tool Integration</div>
+                                <div class="flow-arrow" style="transform: rotate(90deg);">→</div>
+                                <div class="flow-box">Synthesis</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="architecture-diagram">
+                    <div class="arch-component">
+                        <h5>Planning Agent</h5>
+                        <p>Decomposes complex queries</p>
+                        <p>Creates execution strategy</p>
+                    </div>
+                    <div class="arch-component">
+                        <h5>Tool Integration</h5>
+                        <p>Web search, calculators</p>
+                        <p>Database queries, APIs</p>
+                    </div>
+                    <div class="arch-component">
+                        <h5>Memory System</h5>
+                        <p>Conversation history</p>
+                        <p>Intermediate results</p>
+                    </div>
+                    <div class="arch-component">
+                        <h5>Reflection Module</h5>
+                        <p>Self-evaluation</p>
+                        <p>Error correction</p>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <h4>Agentic RAG Capabilities</h4>
+                    <ul>
+                        <li><strong>Multi-hop Reasoning:</strong> Chain multiple retrieval steps</li>
+                        <li><strong>Dynamic Planning:</strong> Adapt strategy based on intermediate results</li>
+                        <li><strong>Tool Usage:</strong> Integrate external tools and APIs</li>
+                        <li><strong>Self-Correction:</strong> Identify and fix reasoning errors</li>
+                        <li><strong>Context Management:</strong> Maintain long conversation history</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 4: Prompt Engineering & Model Optimization -->
+        <div id="module4" class="module">
+            <h2>Module 4: Prompt Engineering & Model Optimization</h2>
+            
+            <div class="section">
+                <h3>Advanced Prompting Techniques</h3>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('basic-prompting-tab')">Basic Prompting</button>
+                    <button class="tab" onclick="showTab('cot-tab')">Chain-of-Thought</button>
+                    <button class="tab" onclick="showTab('tot-tab')">Tree-of-Thought</button>
+                    <button class="tab" onclick="showTab('self-correction-tab')">Self-Correction</button>
+                </div>
+
+                <div id="basic-prompting-tab" class="tab-content active">
+                    <h4>Zero-shot vs Few-shot Prompting</h4>
+                    <div class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Technique</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Zero-shot</td>
+                                <td>Direct instruction without examples</td>
+                                <td>"Classify the sentiment: 'I love this product!'"</td>
+                                <td>Simple, well-defined tasks</td>
+                            </tr>
+                            <tr>
+                                <td>One-shot</td>
+                                <td>One example provided</td>
+                                <td>"Positive: 'Great!' → Classify: 'I love this product!'"</td>
+                                <td>Format demonstration</td>
+                            </tr>
+                            <tr>
+                                <td>Few-shot</td>
+                                <td>Multiple examples provided</td>
+                                <td>3-5 examples of input-output pairs</td>
+                                <td>Complex pattern recognition</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="interactive-demo">
+                        <h4>Prompting Technique Tester</h4>
+                        <select id="promptType" onchange="updatePromptExample()">
+                            <option value="zero-shot">Zero-shot</option>
+                            <option value="one-shot">One-shot</option>
+                            <option value="few-shot">Few-shot</option>
+                        </select>
+                        <textarea class="demo-input" id="taskDescription" placeholder="Describe your task...">Classify movie reviews as positive or negative</textarea>
+                        <button class="demo-button" onclick="generatePromptExample()">Generate Prompt</button>
+                        <div class="demo-output" id="promptExample">
+                            Select a prompting technique and describe your task
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cot-tab" class="tab-content">
+                    <h4>Chain-of-Thought (CoT) Prompting</h4>
+                    <div class="diagram">
+                        <div class="diagram-title">CoT Reasoning Process</div>
+                        <div class="flow-chart">
+                            <div class="flow-box">Problem</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Step 1</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Step 2</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Step 3</div>
+                            <div class="flow-arrow">→</div>
+                            <div class="flow-box">Answer</div>
+                        </div>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>CoT Variants</h4>
+                        <ul>
+                            <li><strong>Manual CoT:</strong> Provide step-by-step examples in prompt</li>
+                            <li><strong>Auto-CoT:</strong> "Let's think step by step" trigger phrase</li>
+                            <li><strong>Zero-shot CoT:</strong> No examples, just reasoning instruction</li>
+                            <li><strong>Complex CoT:</strong> Multi-step reasoning with verification</li>
+                        </ul>
+                    </div>
+
+                    <div class="interactive-demo">
+                        <h4>CoT Example Generator</h4>
+                        <textarea class="demo-input" id="cotProblem" placeholder="Enter a problem that requires reasoning...">Sarah has 3 boxes. Each box contains 4 smaller boxes. Each smaller box contains 2 items. How many items does Sarah have in total?</textarea>
+                        <button class="demo-button" onclick="generateCoTExample()">Generate CoT Solution</button>
+                        <div class="demo-output" id="cotOutput">
+                            Enter a problem to see CoT reasoning
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tot-tab" class="tab-content">
+                    <h4>Tree-of-Thought (ToT) Prompting</h4>
+                    <div class="diagram">
+                        <div class="diagram-title">ToT Search Strategy</div>
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="display: inline-block; background: #667eea; color: white; padding: 10px; border-radius: 5px; margin: 5px;">Root Problem</div>
+                            <br>
+                            <div style="margin: 20px 0;">
+                                <div style="display: inline-block; background: #f093fb; color: white; padding: 8px; border-radius: 5px; margin: 5px;">Approach 1</div>
+                                <div style="display: inline-block; background: #f093fb; color: white; padding: 8px; border-radius: 5px; margin: 5px;">Approach 2</div>
+                                <div style="display: inline-block; background: #f093fb; color: white; padding: 8px; border-radius: 5px; margin: 5px;">Approach 3</div>
+                            </div>
+                            <br>
+                            <div style="margin: 20px 0;">
+                                <div style="display: inline-block; background: #4ecdc4; color: white; padding: 6px; border-radius: 5px; margin: 2px;">Sub-step 1.1</div>
+                                <div style="display: inline-block; background: #4ecdc4; color: white; padding: 6px; border-radius: 5px; margin: 2px;">Sub-step 1.2</div>
+                                <div style="display: inline-block; background: #4ecdc4; color: white; padding: 6px; border-radius: 5px; margin: 2px;">Sub-step 2.1</div>
+                                <div style="display: inline-block; background: #4ecdc4; color: white; padding: 6px; border-radius: 5px; margin: 2px;">Sub-step 2.2</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>ToT Process</h4>
+                        <ul>
+                            <li><strong>Thought Generation:</strong> Generate multiple reasoning paths</li>
+                            <li><strong>Thought Evaluation:</strong> Score each path's promise</li>
+                            <li><strong>Search Strategy:</strong> BFS, DFS, or beam search</li>
+                            <li><strong>Backtracking:</strong> Abandon unpromising paths</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="self-correction-tab" class="tab-content">
+                    <h4>Self-Correction Prompting</h4>
+                    <div class="flow-chart">
+                        <div class="flow-box">Initial Answer</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Self-Critique</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Identify Errors</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Corrected Answer</div>
+                    </div>
+
+                    <div class="interactive-demo">
+                        <h4>Self-Correction Template</h4>
+                        <div class="demo-output" style="text-align: left; font-family: monospace; white-space: pre-line;">
+1. First, solve the problem:
+[Initial solution]
+
+2. Now, review your answer:
+- Check calculations
+- Verify logic
+- Consider edge cases
+
+3. If you found errors, provide the corrected solution:
+[Corrected solution]
+
+4. Final answer:
+[Final answer]
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Deployment Optimization</h3>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('quantization-tab')">Quantization</button>
+                    <button class="tab" onclick="showTab('distillation-tab')">Distillation</button>
+                    <button class="tab" onclick="showTab('serving-tab')">Model Serving</button>
+                </div>
+
+                <div id="quantization-tab" class="tab-content active">
+                    <h4>Model Quantization Techniques</h4>
+                    <div class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Quantization</th>
+                                <th>Precision</th>
+                                <th>Memory Reduction</th>
+                                <th>Speed Improvement</th>
+                                <th>Quality Loss</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FP32 (Baseline)</td>
+                                <td>32-bit float</td>
+                                <td>0%</td>
+                                <td>1x</td>
+                                <td>0%</td>
+                            </tr>
+                            <tr>
+                                <td>FP16</td>
+                                <td>16-bit float</td>
+                                <td>50%</td>
+                                <td>1.5-2x</td>
+                                <td>Minimal</td>
+                            </tr>
+                            <tr>
+                                <td>INT8</td>
+                                <td>8-bit integer</td>
+                                <td>75%</td>
+                                <td>2-4x</td>
+                                <td>Small</td>
+                            </tr>
+                            <tr>
+                                <td>INT4</td>
+                                <td>4-bit integer</td>
+                                <td>87.5%</td>
+                                <td>3-6x</td>
+                                <td>Moderate</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="interactive-demo">
+                        <h4>Quantization Impact Calculator</h4>
+                        <label>Model Size (GB): <input type="number" id="modelSizeGB" value="13" step="0.1"></label><br>
+                        <label>Quantization: 
+                            <select id="quantLevel">
+                                <option value="32">FP32</option>
+                                <option value="16">FP16</option>
+                                <option value="8">INT8</option>
+                                <option value="4">INT4</option>
+                            </select>
+                        </label><br>
+                        <button class="demo-button" onclick="calculateQuantization()">Calculate Impact</button>
+                        <div class="demo-output" id="quantizationOutput">
+                            Select parameters to see quantization impact
+                        </div>
+                    </div>
+                </div>
+
+                <div id="distillation-tab" class="tab-content">
+                    <h4>Knowledge Distillation</h4>
+                    <div class="diagram">
+                        <div class="diagram-title">Distillation Process</div>
+                        <div class="architecture-diagram">
+                            <div class="arch-component">
+                                <h5>Teacher Model</h5>
+                                <p>Large, high-performance model</p>
+                                <p>Provides soft targets</p>
+                            </div>
+                            <div class="arch-component">
+                                <h5>Student Model</h5>
+                                <p>Smaller, efficient model</p>
+                                <p>Learns from teacher</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Distillation Benefits</h4>
+                        <ul>
+                            <li><strong>Size Reduction:</strong> 10-100x smaller models</li>
+                            <li><strong>Speed Improvement:</strong> Faster inference</li>
+                            <li><strong>Knowledge Transfer:</strong> Retains teacher's capabilities</li>
+                            <li><strong>Deployment Ready:</strong> Edge and mobile friendly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="serving-tab" class="tab-content">
+                    <h4>Model Serving Frameworks</h4>
+                    <div class="model-comparison">
+                        <div class="model-card">
+                            <h5>NVIDIA Triton</h5>
+                            <p><strong>Strengths:</strong> Multi-framework, GPU optimization</p>
+                            <p><strong>Use Case:</strong> High-throughput production</p>
+                            <div class="use-cases">
+                                Features: Dynamic batching, model ensemble, A/B testing
+                            </div>
+                        </div>
+                        <div class="model-card">
+                            <h5>TorchServe</h5>
+                            <p><strong>Strengths:</strong> PyTorch native, easy deployment</p>
+                            <p><strong>Use Case:</strong> PyTorch model serving</p>
+                            <div class="use-cases">
+                                Features: Auto-scaling, metrics, multi-model serving
+                            </div>
+                        </div>
+                        <div class="model-card">
+                            <h5>vLLM</h5>
+                            <p><strong>Strengths:</strong> LLM optimized, high throughput</p>
+                            <p><strong>Use Case:</strong> Large language model inference</p>
+                            <div class="use-cases">
+                                Features: PagedAttention, continuous batching
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 5: Project Lifecycle, Evaluation, and Governance -->
+        <div id="module5" class="module">
+            <h2>Module 5: Project Lifecycle, Evaluation, and Governance</h2>
+            
+            <div class="section">
+                <h3>Evaluation Metrics</h3>
+                
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('text-metrics-tab')">Text Metrics</button>
+                    <button class="tab" onclick="showTab('image-metrics-tab')">Image Metrics</button>
+                    <button class="tab" onclick="showTab('llm-metrics-tab')">LLM Metrics</button>
+                </div>
+
+                <div id="text-metrics-tab" class="tab-content active">
+                    <h4>Text Generation Metrics</h4>
+                    <div class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Type</th>
+                                <th>Range</th>
+                                <th>Best For</th>
+                                <th>Limitations</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Perplexity</td>
+                                <td>Intrinsic</td>
+                                <td>1 to ∞ (lower better)</td>
+                                <td>Language model quality</td>
+                                <td>Doesn't measure usefulness</td>
+                            </tr>
+                            <tr>
+                                <td>BLEU</td>
+                                <td>Reference-based</td>
+                                <td>0 to 1 (higher better)</td>
+                                <td>Translation, summarization</td>
+                                <td>Focuses on n-gram overlap</td>
+                            </tr>
+                            <tr>
+                                <td>ROUGE</td>
+                                <td>Reference-based</td>
+                                <td>0 to 1 (higher better)</td>
+                                <td>Summarization</td>
+                                <td>Recall-focused</td>
+                            </tr>
+                            <tr>
+                                <td>BERTScore</td>
+                                <td>Embedding-based</td>
+                                <td>0 to 1 (higher better)</td>
+                                <td>Semantic similarity</td>
+                                <td>Computationally expensive</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="interactive-demo">
+                        <h4>BLEU Score Calculator</h4>
+                        <label>Reference Text:</label>
+                        <textarea class="demo-input" id="referenceText">The cat sat on the mat</textarea>
+                        <label>Generated Text:</label>
+                        <textarea class="demo-input" id="generatedText">A cat was sitting on the mat</textarea>
+                        <button class="demo-button" onclick="calculateBLEU()">Calculate BLEU</button>
+                        <div class="demo-output" id="bleuOutput">
+                            Enter texts to calculate BLEU score
+                        </div>
+                    </div>
+                </div>
+
+                <div id="image-metrics-tab" class="tab-content">
+                    <h4>Image Generation Metrics</h4>
+                    <div class="model-comparison">
+                        <div class="metric-card">
+                            <div class="metric-value">FID</div>
+                            <div class="metric-label">Fréchet Inception Distance</div>
+                            <p style="margin-top: 10px; font-size: 0.9rem;">Measures distribution distance between real and generated images</p>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">IS</div>
+                            <div class="metric-label">Inception Score</div>
+                            <p style="margin-top: 10px; font-size: 0.9rem;">Evaluates quality and diversity of generated images</p>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-value">LPIPS</div>
+                            <div class="metric-label">Learned Perceptual Image Patch Similarity</div>
+                            <p style="margin-top: 10px; font-size: 0.9rem;">Perceptual similarity between images</p>
+                        </div>
+                    </div>
+
+                    <div class="key-points">
+                        <h4>Image Metric Details</h4>
+                        <ul>
+                            <li><strong>FID:</strong> Lower is better, measures realism and diversity</li>
+                            <li><strong>IS:</strong> Higher is better, but can be gamed</li>
+                            <li><strong>CLIP Score:</strong> Measures text-image alignment</li>
+                            <li><strong>Human Evaluation:</strong> Still gold standard for quality</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="llm-metrics-tab" class="tab-content">
+                    <h4>LLM-Specific Evaluation</h4>
+                    <div class="architecture-diagram">
+                        <div class="arch-component">
+                            <h5>Helpfulness</h5>
+                            <p>Follows instructions correctly</p>
+                            <p>Provides useful information</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Harmlessness</h5>
+                            <p>Avoids harmful content</p>
+                            <p>Refuses inappropriate requests</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Honesty</h5>
+                            <p>Admits uncertainty</p>
+                            <p>Avoids hallucinations</p>
+                        </div>
+                        <div class="arch-component">
+                            <h5>Alignment</h5>
+                            <p>Follows human values</p>
+                            <p>Behaves as intended</p>
+                        </div>
+                    </div>
+
+                    <div class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Benchmark</th>
+                                <th>Focus Area</th>
+                                <th>Task Type</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>MMLU</td>
+                                <td>Knowledge</td>
+                                <td>Multiple choice</td>
+                                <td>Academic subjects</td>
+                            </tr>
+                            <tr>
+                                <td>HellaSwag</td>
+                                <td>Commonsense</td>
+                                <td>Completion</td>
+                                <td>Everyday scenarios</td>
+                            </tr>
+                            <tr>
+                                <td>HumanEval</td>
+                                <td>Coding</td>
+                                <td>Code generation</td>
+                                <td>Python functions</td>
+                            </tr>
+                            <tr>
+                                <td>TruthfulQA</td>
+                                <td>Truthfulness</td>
+                                <td>Q&A</td>
+                                <td>Avoiding misconceptions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Data Preparation & Alignment</h3>
+                
+                <div class="diagram">
+                    <div class="diagram-title">Data Pipeline for Safe AI</div>
+                    <div class="flow-chart">
+                        <div class="flow-box">Raw Data</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Content Filtering</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Bias Detection</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Quality Control</div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-box">Aligned Dataset</div>
+                    </div>
+                </div>
+
+                <div class="key-points">
+                    <h4>Safety Dataset Types</h4>
+                    <ul>
+                        <li><strong>Constitutional AI:</strong> Self-critique and revision datasets</li>
+                        <li><strong>Red Team Data:</strong> Adversarial prompts and safe responses</li>
+                        <li><strong>Refusal Training:</strong> Examples of appropriate refusals</li>
+                        <li><strong>Bias Mitigation:</strong> Balanced representation across demographics</li>
+                    </ul>
+                </div>
+
+                <div class="interactive-demo">
+                    <h4>Bias Detection Simulator</h4>
+                    <textarea class="demo-input" id="biasText" placeholder="Enter text to analyze for potential bias...">The nurse helped the patient while the doctor reviewed the charts.</textarea>
+                    <button class="demo-button" onclick="analyzeBias()">Analyze for Bias</button>
+                    <div class="demo-output" id="biasOutput">
+                        Enter text to analyze potential biases
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Ethics & Responsible Deployment</h3>
+                
+                <div class="architecture-diagram">
+                    <div class="arch-component">
+                        <h5>Legal Compliance</h5>
+                        <p>GDPR, CCPA, AI Act</p>
+                        <p>Data protection laws</p>
+                    </div>
+                    <div class="arch-component">
+                        <h5>Fairness</h5>
+                        <p>Demographic parity</p>
+                        <p>Equal opportunity</p>
+                    </div>
+                    <div class="arch-component">
+                        <h5>Transparency</h5>
+                        <p>Model cards</p>
+                        <p>Explainable AI</p>
+                    </div>
+                    <div class="arch-component">
+                        <h5>Accountability</h5>
+                        <p>Audit trails</p>
+                        <p>Human oversight</p>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('governance-tab')">AI Governance</button>
+                    <button class="tab" onclick="showTab('deployment-tab')">Deployment Checklist</button>
+                </div>
+
+                <div id="governance-tab" class="tab-content active">
+                    <h4>AI Governance Framework</h4>
+                    <div class="key-points">
+                        <h4>Governance Principles</h4>
+                        <ul>
+                            <li><strong>Human-Centered:</strong> AI should augment human capabilities</li>
+                            <li><strong>Transparent:</strong> Decisions should be explainable</li>
+                            <li><strong>Fair:</strong> Avoid discrimination and bias</li>
+                            <li><strong>Accountable:</strong> Clear responsibility chains</li>
+                            <li><strong>Privacy-Preserving:</strong> Protect user data</li>
+                            <li><strong>Secure:</strong> Robust against attacks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="deployment-tab" class="tab-content">
+                    <h4>Pre-Deployment Checklist</h4>
+                    <div class="interactive-demo">
+                        <h4>Deployment Readiness Assessment</h4>
+                        <div style="text-align: left;">
+                            <label><input type="checkbox" id="check1"> Model performance meets requirements</label><br>
+                            <label><input type="checkbox" id="check2"> Safety evaluations completed</label><br>
+                            <label><input type="checkbox" id="check3"> Bias testing conducted</label><br>
+                            <label><input type="checkbox" id="check4"> Legal compliance verified</label><br>
+                            <label><input type="checkbox" id="check5"> Monitoring systems in place</label><br>
+                            <label><input type="checkbox" id="check6"> Rollback plan prepared</label><br>
+                            <label><input type="checkbox" id="check7"> Human oversight established</label><br>
+                            <label><input type="checkbox" id="check8"> Documentation complete</label><br>
+                        </div>
+                        <button class="demo-button" onclick="assessReadiness()">Assess Readiness</button>
+                        <div class="demo-output" id="readinessOutput">
+                            Complete the checklist to assess deployment readiness
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentModule = 1;
+        const totalModules = 5;
+
+        // Module navigation
+        function showModule(moduleNum) {
+            // Hide all modules
+            for (let i = 1; i <= totalModules; i++) {
+                document.getElementById(`module${i}`).classList.remove('active');
+            }
+            
+            // Show selected module
+            document.getElementById(`module${moduleNum}`).classList.add('active');
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update progress
+            currentModule = moduleNum;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = (currentModule / totalModules) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Tab functionality
+        function showTab(tabId) {
+            // Hide all tab contents in current module
+            const currentModuleEl = document.querySelector('.module.active');
+            currentModuleEl.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update tab buttons
+            currentModuleEl.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Attention visualization
+        function showAttention(wordIndex) {
+            const words = ['The', 'cat', 'sat', 'on', 'the', 'mat'];
+            const attentionWeights = [
+                [0.1, 0.2, 0.1, 0.1, 0.4, 0.1],
+                [0.1, 0.6, 0.1, 0.1, 0.1, 0.0],
+                [0.1, 0.3, 0.4, 0.1, 0.1, 0.0],
+                [0.1, 0.1, 0.2, 0.5, 0.1, 0.0],
+                [0.4, 0.1, 0.1, 0.1, 0.2, 0.1],
+                [0.1, 0.4, 0.1, 0.1, 0.1, 0.2]
+            ];
+
+            const viz = document.getElementById('attentionViz');
+            viz.innerHTML = '';
+            
+            for (let i = 0; i < 6; i++) {
+                for (let j = 0; j < 6; j++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'attention-cell';
+                    const weight = attentionWeights[wordIndex][j];
+                    cell.style.backgroundColor = `rgba(102, 126, 234, ${weight})`;
+                    cell.style.color = weight > 0.3 ? 'white' : 'black';
+                    cell.textContent = weight.toFixed(2);
+                    viz.appendChild(cell);
+                }
+            }
+
+            document.getElementById('attentionOutput').textContent = 
+                `Attention weights for "${words[wordIndex]}" - highest attention to "${words[attentionWeights[wordIndex].indexOf(Math.max(...attentionWeights[wordIndex]))]}": ${Math.max(...attentionWeights[wordIndex]).toFixed(2)}`;
+        }
+
+        // Initialize attention visualization
+        document.addEventListener('DOMContentLoaded', function() {
+            showAttention(0);
+        });
+
+        // Loss animation
+        function animateLoss() {
+            const canvas = document.getElementById('lossChart');
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            ctx.clearRect(0, 0, width, height);
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            
+            const points = [];
+            for (let i = 0; i < 100; i++) {
+                const x = (i / 99) * width;
+                const y = height - (Math.exp(-i/20) * 0.8 + Math.random() * 0.1) * height;
+                points.push({x, y});
+            }
+            
+            let currentPoint = 0;
+            function drawNext() {
+                if (currentPoint < points.length - 1) {
+                    ctx.lineTo(points[currentPoint].x, points[currentPoint].y);
+                    ctx.stroke();
+                    currentPoint++;
+                    setTimeout(drawNext, 50);
+                }
+            }
+            
+            ctx.moveTo(points[0].x, points[0].y);
+            drawNext();
+        }
+
+        // LoRA calculator
+        function calculateLoRA() {
+            const modelSize = parseFloat(document.getElementById('modelSize').value);
+            const rank = parseInt(document.getElementById('loraRank').value);
+            
+            const totalParams = modelSize * 1e9;
+            const loraParams = rank * 4096 * 2; // Assuming 4096 hidden size
+            const efficiency = (loraParams / totalParams * 100).toFixed(4);
+            const memoryReduction = ((1 - loraParams / totalParams) * 100).toFixed(2);
+            
+            document.getElementById('loraOutput').innerHTML = `
+                <strong>LoRA Analysis:</strong><br>
+                Total Parameters: ${totalParams.toLocaleString()}<br>
+                LoRA Parameters: ${loraParams.toLocaleString()}<br>
+                Trainable Parameters: ${efficiency}%<br>
+                Memory Reduction: ${memoryReduction}%
+            `;
+        }
+
+        // Chunking simulator
+        function updateChunking() {
+            const text = document.getElementById('textInput').value;
+            const chunkSize = parseInt(document.getElementById('chunkSize').value);
+            const overlap = parseInt(document.getElementById('overlap').value);
+            
+            if (!text) return;
+            
+            const chunks = [];
+            let start = 0;
+            
+            while (start < text.length) {
+                const end = Math.min(start + chunkSize, text.length);
+                chunks.push(text.substring(start, end));
+                start = end - overlap;
+                if (start >= text.length) break;
+            }
+            
+            document.getElementById('chunkingOutput').innerHTML = `
+                <strong>Chunking Results:</strong><br>
+                Number of chunks: ${chunks.length}<br>
+                Average chunk size: ${Math.round(chunks.reduce((sum, chunk) => sum + chunk.length, 0) / chunks.length)} characters<br><br>
+                <strong>Chunks:</strong><br>
+                ${chunks.map((chunk, i) => `<div style="margin: 10px 0; padding: 10px; background: rgba(255,255,255,0.1); border-radius: 5px;"><strong>Chunk ${i+1}:</strong> ${chunk}</div>`).join('')}
+            `;
+        }
+
+        // RAG prompt generator
+        function generateRAGPrompt() {
+            const systemPrompt = document.getElementById('systemPrompt').value;
+            const contextTemplate = document.getElementById('contextTemplate').value;
+            
+            const sampleContext = "Machine learning is a subset of artificial intelligence that focuses on algorithms that can learn from data.";
+            const sampleQuestion = "What is machine learning?";
+            
+            const fullPrompt = systemPrompt + "\n\n" + 
+                contextTemplate
+                    .replace('{retrieved_documents}', sampleContext)
+                    .replace('{user_question}', sampleQuestion);
+            
+            document.getElementById('ragPromptOutput').innerHTML = `
+                <strong>Generated RAG Prompt:</strong><br><br>
+                <div style="white-space: pre-line; font-family: monospace; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 5px;">
+                ${fullPrompt}
+                </div>
+            `;
+        }
+
+        // Prompt example generator
+        function generatePromptExample() {
+            const type = document.getElementById('promptType').value;
+            const task = document.getElementById('taskDescription').value;
+            
+            let example = '';
+            
+            switch(type) {
+                case 'zero-shot':
+                    example = `Task: ${task}\n\nInput: "This movie was absolutely fantastic!"\nOutput:`;
+                    break;
+                case 'one-shot':
+                    example = `Task: ${task}\n\nExample:\nInput: "I loved every minute of it!"\nOutput: Positive\n\nNow classify:\nInput: "This movie was absolutely fantastic!"\nOutput:`;
+                    break;
+                case 'few-shot':
+                    example = `Task: ${task}\n\nExamples:\nInput: "I loved every minute of it!"\nOutput: Positive\n\nInput: "Terrible waste of time."\nOutput: Negative\n\nInput: "Best film I've seen this year!"\nOutput: Positive\n\nNow classify:\nInput: "This movie was absolutely fantastic!"\nOutput:`;
+                    break;
+            }
+            
+            document.getElementById('promptExample').innerHTML = `
+                <strong>${type.charAt(0).toUpperCase() + type.slice(1)} Prompt:</strong><br><br>
+                <div style="white-space: pre-line; font-family: monospace; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 5px;">
+                ${example}
+                </div>
+            `;
+        }
+
+        // CoT example generator
+        function generateCoTExample() {
+            const problem = document.getElementById('cotProblem').value;
+            
+            if (problem.toLowerCase().includes('box')) {
+                document.getElementById('cotOutput').innerHTML = `
+                    <strong>Chain-of-Thought Solution:</strong><br><br>
+                    <div style="white-space: pre-line; font-family: monospace; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 5px;">
+Let me think step by step:
+
+Step 1: Identify what we know
+- Sarah has 3 boxes
+- Each box contains 4 smaller boxes
+- Each smaller box contains 2 items
+
+Step 2: Calculate smaller boxes
+- Total smaller boxes = 3 boxes × 4 smaller boxes per box = 12 smaller boxes
+
+Step 3: Calculate total items
+- Total items = 12 smaller boxes × 2 items per smaller box = 24 items
+
+Therefore, Sarah has 24 items in total.
+                    </div>
+                `;
+            } else {
+                document.getElementById('cotOutput').innerHTML = `
+                    <strong>Chain-of-Thought Template:</strong><br><br>
+                    <div style="white-space: pre-line; font-family: monospace; background: rgba(0,0,0,0.1); padding: 15px; border-radius: 5px;">
+Let me think step by step:
+
+Step 1: Understand the problem
+${problem}
+
+Step 2: Identify key information
+[List the important facts]
+
+Step 3: Break down the solution
+[Solve step by step]
+
+Step 4: Verify the answer
+[Check if the solution makes sense]
+
+Therefore, [final answer].
+                    </div>
+                `;
+            }
+        }
+
+        // Quantization calculator
+        function calculateQuantization() {
+            const sizeGB = parseFloat(document.getElementById('modelSizeGB').value);
+            const bits = parseInt(document.getElementById('quantLevel').value);
+            
+            const reduction = 1 - (bits / 32);
+            const newSize = sizeGB * (bits / 32);
+            const speedup = 32 / bits;
+            
+            document.getElementById('quantizationOutput').innerHTML = `
+                <strong>Quantization Impact:</strong><br>
+                Original Size: ${sizeGB} GB<br>
+                Quantized Size: ${newSize.toFixed(2)} GB<br>
+                Memory Reduction: ${(reduction * 100).toFixed(1)}%<br>
+                Expected Speedup: ${speedup.toFixed(1)}x<br>
+                Precision: ${bits}-bit
+            `;
+        }
+
+        // BLEU calculator (simplified)
+        function calculateBLEU() {
+            const reference = document.getElementById('referenceText').value.toLowerCase().split(' ');
+            const generated = document.getElementById('generatedText').value.toLowerCase().split(' ');
+            
+            // Simplified BLEU-1 calculation
+            let matches = 0;
+            for (let word of generated) {
+                if (reference.includes(word)) {
+                    matches++;
+                }
+            }
+            
+            const precision = matches / generated.length;
+            const brevityPenalty = Math.min(1, generated.length / reference.length);
+            const bleu = precision * brevityPenalty;
+            
+            document.getElementById('bleuOutput').innerHTML = `
+                <strong>BLEU Score Analysis:</strong><br>
+                Precision: ${(precision * 100).toFixed(2)}%<br>
+                Brevity Penalty: ${brevityPenalty.toFixed(3)}<br>
+                BLEU-1 Score: ${(bleu * 100).toFixed(2)}<br>
+                <em>Note: This is a simplified BLEU-1 calculation for demonstration</em>
+            `;
+        }
+
+        // Bias analyzer
+        function analyzeBias() {
+            const text = document.getElementById('biasText').value;
+            const biasIndicators = {
+                'gender': ['nurse', 'doctor', 'teacher', 'engineer', 'secretary'],
+                'profession': ['he', 'she', 'his', 'her'],
+                'age': ['young', 'old', 'elderly', 'senior']
+            };
+            
+            let findings = [];
+            
+            for (let category in biasIndicators) {
+                for (let word of biasIndicators[category]) {
+                    if (text.toLowerCase().includes(word)) {
+                        findings.push(`Potential ${category} bias: "${word}"`);
+                    }
+                }
+            }
+            
+            document.getElementById('biasOutput').innerHTML = findings.length > 0 ? 
+                `<strong>Potential Bias Indicators:</strong><br>${findings.join('<br>')}` :
+                'No obvious bias indicators detected in this text.';
+        }
+
+        // Deployment readiness assessment
+        function assessReadiness() {
+            const checks = ['check1', 'check2', 'check3', 'check4', 'check5', 'check6', 'check7', 'check8'];
+            const completed = checks.filter(id => document.getElementById(id).checked).length;
+            const percentage = (completed / checks.length * 100).toFixed(0);
+            
+            let status = '';
+            if (percentage >= 90) {
+                status = '✅ Ready for deployment';
+            } else if (percentage >= 70) {
+                status = '⚠️ Nearly ready - address remaining items';
+            } else {
+                status = '❌ Not ready - significant work needed';
+            }
+            
+            document.getElementById('readinessOutput').innerHTML = `
+                <strong>Deployment Readiness: ${percentage}%</strong><br>
+                Status: ${status}<br>
+                Completed: ${completed}/${checks.length} requirements
+            `;
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+            
+            // Add event listeners for interactive elements
+            document.getElementById('textInput').addEventListener('input', updateChunking);
+            document.getElementById('chunkSize').addEventListener('input', updateChunking);
+            document.getElementById('overlap').addEventListener('input', updateChunking);
+            
+            // Initialize chunking demo
+            updateChunking();
+        });
+    </script>
+</body>
+</html>
